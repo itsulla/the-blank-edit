@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "kern", "liga";
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+@layer components {
+  /* Editorial prose styling for article bodies */
+  .prose-edit {
+    @apply text-[1.075rem] leading-[1.75] text-ink/90;
+  }
+  .prose-edit > p {
+    @apply mb-6;
+  }
+  .prose-edit h2 {
+    @apply text-3xl mt-14 mb-5 leading-tight;
+  }
+  .prose-edit h3 {
+    @apply text-2xl mt-10 mb-4 leading-tight;
+  }
+  .prose-edit a {
+    @apply text-clay underline decoration-clay/30 underline-offset-2 hover:decoration-clay transition;
+  }
+  .prose-edit ul {
+    @apply mb-6 space-y-2 pl-1;
+  }
+  .prose-edit ul > li {
+    @apply relative pl-6;
+  }
+  .prose-edit ul > li::before {
+    content: "";
+    @apply absolute left-0 top-[0.7em] h-1.5 w-1.5 rounded-full bg-clay;
+  }
+  .prose-edit blockquote {
+    @apply my-8 border-l-2 border-clay pl-6 italic text-muted text-xl font-serif;
+  }
+
+  .container-wide {
+    @apply mx-auto w-full max-w-wide px-5 sm:px-8;
+  }
+  .container-prose {
+    @apply mx-auto w-full max-w-prose px-5 sm:px-6;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-clay;
+  }
+}
