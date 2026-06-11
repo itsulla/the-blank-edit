@@ -11,20 +11,23 @@ const featured = [
     title: 'The best 20" carry-on luggage for 2026',
     blurb:
       "We sized, packed, and rolled the top spinners through real airports. Here's what actually fits the bin.",
+    image: getProduct("amazonbasics21").image,
   },
   {
-    href: "/reviews/bagsmart-blast-backpack",
-    kicker: "Review",
-    title: "BAGSMART Blast backpack: the one-bag breakout",
+    href: "/tote-bags/marc-jacobs-tote-bag-dupes",
+    kicker: "Dupes",
+    title: 'Marc Jacobs "The Tote Bag" dupes that hold up',
     blurb:
-      "A personal-item backpack that opens like a suitcase — and the rising brand behind it.",
+      "Four bags from $12 that nail the oversized canvas look — and what you give up with each.",
+    image: getProduct("dreubea").image,
   },
   {
-    href: "/tote-bags",
-    kicker: "Guide",
-    title: 'Designer tote dupes worth buying',
+    href: "/tote-bags/best-tote-bags-for-work",
+    kicker: "Buying guide",
+    title: "The best tote bags for work",
     blurb:
-      "The $30 canvas totes that scratch the same itch as a $200 designer icon.",
+      "Laptop-tested, commute-approved — led by the brand behind Amazon's #1 bestselling tote.",
+    image: getProduct("bagsmartWorkTote").image,
   },
 ];
 
@@ -93,7 +96,19 @@ export default function HomePage() {
         <div className="mt-8 grid gap-8 md:grid-cols-3">
           {featured.map((f) => (
             <Link key={f.href} href={f.href} className="group">
-              <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-clay-light to-line transition group-hover:opacity-90" />
+              <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-line bg-white transition group-hover:opacity-90">
+                {f.image ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={f.image}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-contain p-6"
+                  />
+                ) : (
+                  <div className="h-full w-full bg-gradient-to-br from-clay-light to-line" />
+                )}
+              </div>
               <div className="eyebrow mt-4">{f.kicker}</div>
               <h3 className="mt-2 font-serif text-xl font-semibold leading-snug group-hover:text-clay">
                 {f.title}

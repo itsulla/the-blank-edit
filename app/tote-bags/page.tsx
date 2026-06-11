@@ -1,6 +1,24 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { getProduct } from "@/lib/products";
+import ProductCard from "@/components/ProductCard";
 import Newsletter from "@/components/Newsletter";
 import Disclosure from "@/components/Disclosure";
+
+const guides = [
+  {
+    href: "/tote-bags/marc-jacobs-tote-bag-dupes",
+    kicker: "Dupes",
+    title: 'Marc Jacobs "The Tote Bag" dupes that actually hold up',
+    blurb: "Four bags from $12 that nail the oversized canvas look — and what you give up with each.",
+  },
+  {
+    href: "/tote-bags/best-tote-bags-for-work",
+    kicker: "Buying guide",
+    title: "The best tote bags for work: laptop-tested, commute-approved",
+    blurb: "Zip tops, padded laptop sections, and nothing that collapses when half-empty.",
+  },
+];
 
 export const metadata: Metadata = {
   title: "Tote Bag Guides",
@@ -34,20 +52,27 @@ export default function ToteHub() {
           same look. That gap is exactly where the smart buys live.
         </p>
 
-        <h2>Guides coming next</h2>
-        <p>
-          We&apos;re photographing and packing our shortlist now. First up:
-        </p>
-        <ul>
-          <li>The best large canvas totes for work and commuting</li>
-          <li>Designer tote dupes: the $30 bags that nail the $200 look</li>
-          <li>Black canvas totes that don&apos;t show every scuff</li>
-        </ul>
-        <p>
-          Want them first? Join the list below and we&apos;ll send the tote guide the day it
-          goes live.
-        </p>
       </div>
+
+      <h2 className="mt-12 font-serif text-2xl font-semibold">Guides &amp; dupes</h2>
+      <div className="mt-6 space-y-5">
+        {guides.map((g) => (
+          <Link
+            key={g.href}
+            href={g.href}
+            className="group block rounded-2xl border border-line bg-white/50 p-6 transition hover:border-clay"
+          >
+            <div className="eyebrow">{g.kicker}</div>
+            <h3 className="mt-1 font-serif text-xl font-semibold group-hover:text-clay">
+              {g.title}
+            </h3>
+            <p className="mt-1 text-muted">{g.blurb}</p>
+          </Link>
+        ))}
+      </div>
+
+      <h2 className="mt-12 font-serif text-2xl font-semibold">Top pick right now</h2>
+      <ProductCard product={getProduct("bagsmartTote")} award="Amazon's #1 bestselling tote" />
 
       <Newsletter />
     </div>

@@ -7,6 +7,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...hubs.map((h) => `/${h.slug}`),
     "/best-20-inch-carry-on-luggage",
     "/reviews/bagsmart-blast-backpack",
+    "/carry-on-luggage/nobl-carry-on-luggage",
+    "/tote-bags/marc-jacobs-tote-bag-dupes",
+    "/tote-bags/best-tote-bags-for-work",
   ];
   return routes.map((path) => ({
     url: `${site.url}${path}`,

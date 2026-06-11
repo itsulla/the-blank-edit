@@ -17,6 +17,12 @@ const guides = [
     title: 'The best 20" carry-on luggage for 2026',
     blurb: "The spinners and one-bag alternatives that clear the bin — measured with wheels on.",
   },
+  {
+    href: "/carry-on-luggage/nobl-carry-on-luggage",
+    kicker: "Brand watch",
+    title: "NOBL carry-on luggage: what to know before you buy",
+    blurb: "The fastest-rising name in carry-ons — where to buy it and who it's actually for.",
+  },
 ];
 
 export default function CarryOnHub() {

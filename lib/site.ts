@@ -14,6 +14,13 @@ export function amazonLink(asin: string): string {
   return `https://www.amazon.com/dp/${asin}?tag=${site.amazonTag}&linkCode=ogi&th=1&psc=1`;
 }
 
+// Tagged Amazon search link — for products we recommend but don't have a
+// verified ASIN for. Search links carry the affiliate tag and credit the
+// session like any other link.
+export function amazonSearchLink(query: string): string {
+  return `https://www.amazon.com/s?k=${encodeURIComponent(query)}&tag=${site.amazonTag}`;
+}
+
 // Primary navigation — the three hubs the keyword data surfaced.
 export const hubs = [
   {

@@ -1,5 +1,4 @@
-import { Product } from "@/lib/products";
-import { amazonLink } from "@/lib/site";
+import { Product, productLink } from "@/lib/products";
 
 // At-a-glance comparison. The "winner of" column gives scanners a reason to
 // click each row's affiliate link.
@@ -29,7 +28,7 @@ export default function ComparisonTable({
               <td className="px-4 py-3 text-muted">~${product.priceApprox}</td>
               <td className="px-4 py-3">
                 <a
-                  href={amazonLink(product.asin)}
+                  href={productLink(product)}
                   target="_blank"
                   rel="sponsored nofollow noopener"
                   className="whitespace-nowrap font-semibold text-clay hover:text-clay-dark"

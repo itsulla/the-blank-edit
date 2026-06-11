@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getProduct } from "@/lib/products";
+import { getProduct, productLink } from "@/lib/products";
 import ArticleHeader from "@/components/ArticleHeader";
 import ProsCons from "@/components/ProsCons";
 import AffiliateButton from "@/components/AffiliateButton";
@@ -43,7 +43,7 @@ export default function BagsmartBlastReview() {
           The best sub-$50 personal item for one-bag travel — suitcase access, real laptop
           protection, and a footprint that slides under the seat.
         </p>
-        <AffiliateButton asin={blast.asin} label="Check price" />
+        <AffiliateButton href={productLink(blast)} label="Check price" />
       </div>
 
       <div className="prose-edit">
@@ -109,10 +109,20 @@ export default function BagsmartBlastReview() {
 
       <ProductCard product={blast} award="Editor's choice — travel backpacks" />
 
+      <h2 className="mt-12 font-serif text-2xl font-semibold">
+        The budget alternative we also rate
+      </h2>
+      <p className="mt-2 text-muted">
+        If $50 is more than the trip justifies, the Taygeer covers the same brief — trolley
+        sleeve, laptop pocket, under-seat footprint — for about half the price. It&apos;s a
+        top-10 Amazon bestseller for a reason.
+      </p>
+      <ProductCard product={getProduct("taygeer")} award="Budget pick" />
+
       <h2 className="mt-12 font-serif text-2xl font-semibold">Pack it out</h2>
       <p className="mt-2 text-muted">
-        The Blast is best paired with flat packing cubes and a luggage scale so you never get
-        caught at the gate.
+        Either pack is best paired with flat packing cubes and a luggage scale so you never
+        get caught at the gate.
       </p>
       <ProductCard product={getProduct("bagailCubes")} />
       <ProductCard product={getProduct("luggageScale")} />

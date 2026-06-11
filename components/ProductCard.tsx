@@ -1,4 +1,5 @@
-import { Product } from "@/lib/products";
+/* eslint-disable @next/next/no-img-element */
+import { Product, productLink } from "@/lib/products";
 import AffiliateButton from "./AffiliateButton";
 import StarRating from "./StarRating";
 
@@ -20,6 +21,23 @@ export default function ProductCard({
             {rank}
           </div>
         )}
+        {product.image && (
+          <a
+            href={productLink(product)}
+            target="_blank"
+            rel="sponsored nofollow noopener"
+            className="mx-auto block shrink-0 sm:mx-0"
+          >
+            <img
+              src={product.image}
+              alt={product.name}
+              width={150}
+              height={150}
+              loading="lazy"
+              className="h-[150px] w-[150px] rounded-xl border border-line bg-white object-contain p-2"
+            />
+          </a>
+        )}
         <div className="flex-1">
           {award && <div className="eyebrow mb-1">{award}</div>}
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -34,7 +52,7 @@ export default function ProductCard({
             <span className="font-semibold text-ink">Best for:</span> {product.bestFor}
           </p>
           <div className="mt-4">
-            <AffiliateButton asin={product.asin} />
+            <AffiliateButton href={productLink(product)} />
           </div>
         </div>
       </div>

@@ -1,13 +1,11 @@
-import { amazonLink } from "@/lib/site";
-
 // Affiliate CTA. rel="sponsored nofollow" is required by Amazon's operating
 // agreement and Google's link guidance; target=_blank keeps the article open.
 export default function AffiliateButton({
-  asin,
+  href,
   label = "Check price on Amazon",
   subtle = false,
 }: {
-  asin: string;
+  href: string;
   label?: string;
   subtle?: boolean;
 }) {
@@ -17,12 +15,7 @@ export default function AffiliateButton({
     ? "border border-ink/20 text-ink hover:border-clay hover:text-clay"
     : "bg-clay text-paper hover:bg-clay-dark shadow-sm";
   return (
-    <a
-      href={amazonLink(asin)}
-      target="_blank"
-      rel="sponsored nofollow noopener"
-      className={`${base} ${style}`}
-    >
+    <a href={href} target="_blank" rel="sponsored nofollow noopener" className={`${base} ${style}`}>
       {label}
       <span aria-hidden>→</span>
     </a>
