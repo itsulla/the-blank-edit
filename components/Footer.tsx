@@ -25,13 +25,18 @@ export default function Footer() {
           <div className="eyebrow mb-3">Popular</div>
           <ul className="space-y-2 text-sm">
             <li>
-              <Link href="/best-20-inch-carry-on-luggage" className="text-muted hover:text-ink">
-                Best 20&quot; carry-ons
+              <Link href="/gildan-vs-comfort-colors" className="text-muted hover:text-ink">
+                Gildan vs Comfort Colors
               </Link>
             </li>
             <li>
-              <Link href="/reviews/bagsmart-blast-backpack" className="text-muted hover:text-ink">
-                BAGSMART Blast review
+              <Link href="/reviews/comfort-colors-1717" className="text-muted hover:text-ink">
+                Comfort Colors 1717 review
+              </Link>
+            </li>
+            <li>
+              <Link href="/reviews/bella-canvas-3001" className="text-muted hover:text-ink">
+                Bella+Canvas 3001 review
               </Link>
             </li>
           </ul>
@@ -39,9 +44,27 @@ export default function Footer() {
         <div>
           <div className="eyebrow mb-3">About</div>
           <p className="text-sm text-muted">
-            We buy, pack, and travel with the bags we review. When you buy through our
-            links we may earn a commission — it never changes our verdict.
+            We research blank apparel so POD sellers don&apos;t have to guess. Our
+            comparisons are based on specs, buyer data, and print-shop experience — not
+            paid placements.
           </p>
+          <ul className="mt-3 space-y-1 text-sm">
+            <li>
+              <Link href="/disclosure" className="text-muted hover:text-ink">
+                Affiliate disclosure
+              </Link>
+            </li>
+            <li>
+              <Link href="/about" className="text-muted hover:text-ink">
+                About us
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact" className="text-muted hover:text-ink">
+                Contact
+              </Link>
+            </li>
+          </ul>
         </div>
       </div>
       <div className="border-t border-line">

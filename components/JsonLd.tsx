@@ -19,7 +19,7 @@ export function ReviewJsonLd({
       ratingValue: rating,
       bestRating: 5,
     },
-    author: { "@type": "Organization", name: "The Carry Edit" },
+    author: { "@type": "Organization", name: "The Blank Edit" },
     reviewBody,
   };
   return (

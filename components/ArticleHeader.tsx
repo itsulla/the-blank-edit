@@ -21,7 +21,7 @@ export default function ArticleHeader({
       </h1>
       <p className="mt-5 text-xl leading-relaxed text-muted">{standfirst}</p>
       <div className="mt-5 flex items-center gap-3 text-sm text-muted">
-        <span>By the Carry Edit team</span>
+        <span>By The Blank Edit team</span>
         <span aria-hidden>·</span>
         <span>Updated {updated}</span>
         <span aria-hidden>·</span>

@@ -1,21 +1,14 @@
 import { amazonLink, amazonSearchLink } from "./site";
 
-// Product catalogue. ASINs, prices, and image URLs are real — harvested from
-// current Amazon best-seller data. Prices drift, so they render as "~$X" and
-// should be refreshed periodically. Products without a verified ASIN carry a
-// searchQuery instead; their links go to a tagged Amazon search (still
-// commissionable). Swap image URLs to API-served ones once Creators API
-// credentials are active.
-
 export interface Product {
   id: string;
-  asin: string; // empty when only a searchQuery is known
+  asin: string;
   searchQuery?: string;
-  externalUrl?: string; // direct-to-brand link (DTC products not on Amazon)
+  externalUrl?: string;
   name: string;
   brand: string;
   priceApprox: number;
-  rating: number; // editorial score out of 5
+  rating: number;
   image?: string;
   blurb: string;
   bestFor: string;
@@ -23,8 +16,6 @@ export interface Product {
   cons: string[];
 }
 
-// Resolve the monetised link for a product: verified ASIN first, tagged
-// search next, brand site last.
 export function productLink(p: Product): string {
   if (p.asin) return amazonLink(p.asin);
   if (p.searchQuery) return amazonSearchLink(p.searchQuery);
@@ -32,267 +23,308 @@ export function productLink(p: Product): string {
 }
 
 export const products: Record<string, Product> = {
-  amazonbasics21: {
-    id: "amazonbasics21",
-    asin: "B0711DPSXT",
-    name: 'Amazon Basics 21" Hardside Spinner',
-    brand: "Amazon Basics",
-    priceApprox: 61,
+  gildan5000: {
+    id: "gildan5000",
+    asin: "B005X2L7K2",
+    name: "Gildan 5000 Heavy Cotton T-Shirt",
+    brand: "Gildan",
+    priceApprox: 7,
     rating: 4.0,
     image:
-      "https://images-na.ssl-images-amazon.com/images/I/7143PrBmkRL._AC_UL600_SR600,400_.jpg",
+      "https://m.media-amazon.com/images/I/61cPC5iVezL._AC_SL1500_.jpg",
     blurb:
-      "The default budget hardshell. Not exciting, but it swallows a week of clothes and survives the belt.",
-    bestFor: "The traveller who wants a no-drama carry-on under $70.",
+      "The industry-standard 5.3 oz heavy cotton blank — the most popular tee for screen printing and heat transfer worldwide.",
+    bestFor: "Screen printing and high-volume bulk orders on a budget.",
     pros: [
-      "Genuinely cheap for a hardshell spinner",
-      "Fits most US domestic bins (22 x 14 x 9 with wheels)",
-      "Four spinner wheels roll straight",
+      "Lowest bulk pricing in the industry",
+      "70+ color options available",
+      "Pre-shrunk and consistent sizing batch to batch",
+      "Extended sizing up to 5XL",
     ],
     cons: [
-      "Zip, not latch — less secure than aluminium",
-      "Plain looks; easy to mistake at baggage claim",
+      "Boxy fit reads more workwear than retail",
+      "Stiffer hand-feel compared to ringspun cottons",
+      "Tubular construction can twist after washing",
     ],
   },
-  bagsmartBlast: {
-    id: "bagsmartBlast",
-    asin: "",
-    searchQuery: "bagsmart blast travel backpack",
-    name: "BAGSMART Blast Travel Backpack",
-    brand: "BAGSMART",
-    priceApprox: 50,
-    rating: 4.5,
+  gildan64000: {
+    id: "gildan64000",
+    asin: "B00KC6NSMO",
+    name: "Gildan 64000 Softstyle T-Shirt",
+    brand: "Gildan",
+    priceApprox: 7,
+    rating: 4.3,
+    image:
+      "https://m.media-amazon.com/images/I/51kfLmVUlyL._AC_SL1500_.jpg",
     blurb:
-      "A flight-approved personal-item backpack that opens flat like a suitcase. The breakout bag of the fastest-rising luggage brand of the year.",
-    bestFor: "One-bag travellers who want suitcase access in a backpack.",
+      "Gildan's ringspun upgrade — smoother print surface, better drape, and a softer hand-feel at nearly the same price as the 5000.",
+    bestFor:
+      "Sellers who want the Gildan price with a softer, more retail-ready feel.",
     pros: [
-      "Lies completely flat for packing-cube loading",
-      "Fits under the seat on most airlines",
-      "Dedicated padded laptop sleeve + water-bottle pockets",
+      "Ringspun cotton is noticeably softer than open-end yarn",
+      "Side-seamed construction prevents twisting",
+      "Slimmer, more modern fit than the 5000",
+      "Strong ink adhesion for both DTG and screen",
     ],
     cons: [
-      "No hip belt — heavy loads sit on the shoulders",
-      "Water-resistant, not waterproof",
+      "Lighter weight (4.5 oz) shows more transparency on pale colors",
+      "Fewer color options than the 5000 line",
+      "Slightly higher per-unit cost than the 5000",
     ],
   },
-  taygeer: {
-    id: "taygeer",
-    asin: "B09MQWWP87",
-    name: "Taygeer Travel Backpack",
-    brand: "Taygeer",
-    priceApprox: 24,
-    rating: 4.0,
+  comfortColors1717: {
+    id: "comfortColors1717",
+    asin: "B00BF0WTS0",
+    name: "Comfort Colors 1717 Garment-Dyed Heavyweight T-Shirt",
+    brand: "Comfort Colors",
+    priceApprox: 11,
+    rating: 4.7,
     image:
-      "https://images-na.ssl-images-amazon.com/images/I/71K30PIVQmL._AC_UL600_SR600,400_.jpg",
+      "https://m.media-amazon.com/images/I/61-GregqcjL._AC_SL1500_.jpg",
     blurb:
-      "A top-10 bestselling carry-on backpack at half the price of the big names. USB pass-through, trolley sleeve, laptop pocket.",
-    bestFor: "Budget one-bag trips and commuter-to-cabin double duty.",
+      "The garment-dyed heavyweight that built a cult following — 6.1 oz ringspun cotton with an authentic vintage wash POD customers love.",
+    bestFor:
+      "Premium POD brands selling that vintage, lived-in aesthetic.",
     pros: [
-      "Remarkable spec for ~$24",
-      "Trolley sleeve slides over roller handles",
-      "Separate shoe/dirty-clothes pocket",
+      "Garment-dyed colors with real depth and vintage character",
+      "6.1 oz heavyweight feels substantial and premium",
+      "Minimal additional shrinkage after first wash",
+      "70+ colors including trending earth tones",
     ],
-    cons: ["Thinner fabric than premium packs", "Straps are adequate, not plush"],
+    cons: [
+      "~2x the cost of basic Gildan blanks",
+      "Garment-dyed surface can absorb more ink during DTG printing",
+      "Slight color variation between dye lots is normal",
+    ],
   },
-  bagailCubes: {
-    id: "bagailCubes",
-    asin: "B08S35399Y",
-    name: "BAGAIL 8-Set Packing Cubes",
-    brand: "BAGAIL",
-    priceApprox: 17,
+  bellaCanvas3001: {
+    id: "bellaCanvas3001",
+    asin: "B01D526AEY",
+    name: "Bella+Canvas 3001 Unisex Jersey Short-Sleeve Tee",
+    brand: "Bella+Canvas",
+    priceApprox: 12,
+    rating: 4.6,
+    image:
+      "https://m.media-amazon.com/images/I/51RAPmqTG5L._AC_SL1500_.jpg",
+    blurb:
+      "The premium retail-feel blank — Airlume combed cotton, side-seamed, modern fit. The tee serious POD brands graduate to.",
+    bestFor:
+      "Fashion-forward POD brands and DTG printing where print detail matters.",
+    pros: [
+      "Airlume cotton has 2.5x fewer impurities for cleaner prints",
+      "Modern, flattering retail fit customers recognize",
+      "Side-seamed construction eliminates torque",
+      "Excellent DTG ink adhesion on the smooth surface",
+    ],
+    cons: [
+      "Premium pricing at ~$12/unit",
+      "4.2 oz weight feels delicate to some buyers",
+      "Runs slightly small — size-up guidance needed",
+    ],
+  },
+  fruitOfTheLoom3931: {
+    id: "fruitOfTheLoom3931",
+    asin: "B014WBNR0W",
+    name: "Fruit of the Loom 3931 HD Cotton T-Shirt",
+    brand: "Fruit of the Loom",
+    priceApprox: 6,
+    rating: 3.8,
+    image:
+      "https://m.media-amazon.com/images/I/71FNYm8+dvL._AC_SL1500_.jpg",
+    blurb:
+      "The budget workhorse — 5 oz heavy cotton at the lowest per-unit cost in the blank market.",
+    bestFor: "Maximum-volume orders where per-unit cost is everything.",
+    pros: [
+      "Lowest price point of any name-brand blank",
+      "Durable heavy cotton holds up to industrial washing",
+      "Widely available with short lead times",
+      "Consistent sizing for repeat orders",
+    ],
+    cons: [
+      "Stiffest hand-feel in the comparison",
+      "Open-end yarn creates a rougher print surface",
+      "Brand perception trails Gildan and Bella+Canvas",
+    ],
+  },
+  nextLevel3600: {
+    id: "nextLevel3600",
+    asin: "B0CDH359P9",
+    searchQuery: "Next Level 3600 cotton tee",
+    name: "Next Level 3600 Unisex Cotton Tee",
+    brand: "Next Level",
+    priceApprox: 8,
     rating: 4.5,
     image:
-      "https://images-na.ssl-images-amazon.com/images/I/61aFuRVWe3L._AC_UL600_SR600,400_.jpg",
+      "https://m.media-amazon.com/images/I/617RA1ub3QL._AC_SL1500_.jpg",
     blurb:
-      "The cubes that turn any bag into an organised one. Eight pieces for the price of one branded cube.",
-    bestFor: "Anyone who still packs in loose piles.",
-    pros: ["Eight-piece set covers a full carry-on", "Mesh tops to see contents", "Holds up wash after wash"],
-    cons: ["Not compression-style", "Zippers are fine, not premium"],
+      "A premium fitted blank with exceptional softness — combed ringspun cotton and a retail-ready silhouette at a mid-range price.",
+    bestFor:
+      "Indie brands wanting a premium feel without Bella+Canvas pricing.",
+    pros: [
+      "Combed ringspun cotton is genuinely soft",
+      "Fitted, modern cut that looks retail",
+      "Strong value at the mid-range price point",
+      "Tear-away label makes rebranding easy",
+    ],
+    cons: [
+      "More fitted than unisex — runs small for some body types",
+      "4.3 oz weight is on the lighter side",
+      "Smaller color selection than heavyweight lines",
+    ],
   },
-  compressionCubes: {
-    id: "compressionCubes",
-    asin: "B0D99J3X5L",
-    name: "10-Set Compression Packing Cubes",
-    brand: "Generic",
-    priceApprox: 30,
-    rating: 4.0,
+  hanes5250: {
+    id: "hanes5250",
+    asin: "B001O4BOYC",
+    name: "Hanes 5250 Tagless ComfortSoft T-Shirt",
+    brand: "Hanes",
+    priceApprox: 8,
+    rating: 3.9,
     image:
-      "https://images-na.ssl-images-amazon.com/images/I/71YBZNxTiRL._AC_UL600_SR600,400_.jpg",
+      "https://m.media-amazon.com/images/I/71yVF4VxBkL._AC_SL1500_.jpg",
     blurb:
-      "Compression zip squeezes a few extra outfits into the same carry-on. Worth it for longer trips.",
-    bestFor: "Over-packers fighting the carry-on size limit.",
-    pros: ["Expandable + compression zip", "Ten pieces", "Good for bulky knits"],
-    cons: ["Compression adds weight", "Bulkier seams than flat cubes"],
+      "The tagless comfort blank with a soft-brushed interior — a solid mid-range choice for screen printing.",
+    bestFor:
+      "Screen printing operations that want tagless comfort at value pricing.",
+    pros: [
+      "Tagless neck label is comfortable out of the box",
+      "Soft-brushed interior finish",
+      "5.2 oz weight balances durability and softness",
+      "Wide availability at wholesale distributors",
+    ],
+    cons: [
+      "Brushed interior coating can interfere with DTG ink adhesion",
+      "Less color variety than Gildan or Comfort Colors",
+      "Perception as a mid-tier brand for retail POD",
+    ],
   },
-  luggageScale: {
-    id: "luggageScale",
-    asin: "B07QFTGGYF",
-    name: "Travel Inspira Digital Luggage Scale",
-    brand: "Travel Inspira",
+  gildan18000: {
+    id: "gildan18000",
+    asin: "B0BMGWN58X",
+    name: "Gildan 18000 Heavy Blend Crewneck Sweatshirt",
+    brand: "Gildan",
+    priceApprox: 13,
+    rating: 4.2,
+    image:
+      "https://m.media-amazon.com/images/I/61cq2dB+8TL._AC_SL1500_.jpg",
+    blurb:
+      "The default blank sweatshirt for screen printing — 8 oz 50/50 fleece with pill-resistant air-jet yarn.",
+    bestFor:
+      "Screen-printed and embroidered sweatshirts at wholesale pricing.",
+    pros: [
+      "Most affordable name-brand blank sweatshirt",
+      "Pill-resistant air-jet yarn holds up to washing",
+      "43 color options",
+      "Relaxed fit works for most body types",
+    ],
+    cons: [
+      "50/50 blend can show dye unevenness on darks",
+      "Not ideal for DTG — poly content causes ink issues",
+      "Heavier hand-feel than all-cotton fleece",
+    ],
+  },
+  comfortColors6030: {
+    id: "comfortColors6030",
+    asin: "B07HJJTFWY",
+    searchQuery: "Comfort Colors 6030 pocket tee",
+    name: "Comfort Colors 6030 Heavyweight Pocket T-Shirt",
+    brand: "Comfort Colors",
     priceApprox: 10,
     rating: 4.5,
     image:
-      "https://images-na.ssl-images-amazon.com/images/I/618h550nUsL._AC_UL600_SR600,400_.jpg",
-    blurb: "Ten dollars of insurance against a $100 overweight-bag fee at the gate.",
-    bestFor: "Anyone flying a fare with strict weight limits.",
-    pros: ["Accurate to 0.1 lb", "Tare + hold function", "Pocket-sized"],
-    cons: ["Battery not always included"],
-  },
-  tessanAdapter: {
-    id: "tessanAdapter",
-    asin: "B0B27HX6P7",
-    name: "TESSAN European Travel Adapter",
-    brand: "TESSAN",
-    priceApprox: 24,
-    rating: 4.5,
-    image:
-      "https://images-na.ssl-images-amazon.com/images/I/61cl-IrRJbL._AC_UL600_SR600,400_.jpg",
-    blurb: "One adapter, four outlets, three USB ports — the only plug you need for Europe.",
-    bestFor: "Europe-bound travellers with multiple devices.",
-    pros: ["Charges 7 devices at once", "Compact for the outlet count", "Surge protection"],
-    cons: ["Not a voltage converter", "Europe plug type only"],
-  },
-  toiletryBag: {
-    id: "toiletryBag",
-    asin: "B07SL2RKJK",
-    name: "BAGSMART Hanging Toiletry Bag",
-    brand: "BAGSMART",
-    priceApprox: 15,
-    rating: 4.5,
-    image:
-      "https://images-na.ssl-images-amazon.com/images/I/61gMY7ZvcrL._AC_UL600_SR600,400_.jpg",
-    blurb: "Hangs on the back of any hotel door so your counter stays clear.",
-    bestFor: "Hotel-hoppers tired of cluttered bathroom counters.",
-    pros: ["Sturdy hanging hook", "Water-resistant lining", "Holds full-size bottles"],
-    cons: ["Bulky when fully loaded"],
-  },
-
-  // ── Totes ──────────────────────────────────────────────────────────
-  bagsmartTote: {
-    id: "bagsmartTote",
-    asin: "B0CS2X23RY",
-    name: "BAGSMART Puffy Tote Bag",
-    brand: "BAGSMART",
-    priceApprox: 28,
-    rating: 4.5,
-    image:
-      "https://images-na.ssl-images-amazon.com/images/I/61e7U63hQ6L._AC_UL600_SR600,400_.jpg",
+      "https://m.media-amazon.com/images/I/71R1B6COSyL._AC_SL1500_.jpg",
     blurb:
-      "The #1 bestselling tote on Amazon right now. Quilted, light as air, with actual compartments inside.",
-    bestFor: "Everyday carry that swallows a laptop, lunch, and gym kit.",
+      "The 1717's pocket sibling — same garment-dyed heavyweight cotton, plus a functional chest pocket for small-logo designs.",
+    bestFor:
+      "Left-chest logo designs and pocket-print POD sellers.",
     pros: [
-      "Internal organisation most totes skip",
-      "Featherweight quilted body",
-      "Zips fully shut",
+      "Same premium garment-dyed quality as the 1717",
+      "Pocket adds a design element and perceived value",
+      "6.1 oz heavyweight feels substantial",
+      "Authentic soft-washed vintage character",
     ],
-    cons: ["Puffer look isn't for everyone", "Not structured — slouches when half-full"],
+    cons: [
+      "Pocket placement limits full-front print designs",
+      "Premium pricing similar to the 1717",
+      "Fewer colors available than the pocketless 1717",
+    ],
   },
-  dreubea: {
-    id: "dreubea",
-    asin: "B07MJR4YKF",
-    name: "Dreubea Soft Faux-Leather Tote",
-    brand: "Dreubea",
-    priceApprox: 18,
-    rating: 4.0,
+  bellaCanvas3001CVC: {
+    id: "bellaCanvas3001CVC",
+    asin: "B08SQYNFJW",
+    searchQuery: "Bella Canvas 3001CVC heather tee",
+    name: "Bella+Canvas 3001CVC Unisex Heather CVC T-Shirt",
+    brand: "Bella+Canvas",
+    priceApprox: 14,
+    rating: 4.4,
     image:
-      "https://images-na.ssl-images-amazon.com/images/I/618k6ccMxdL._AC_UL600_SR600,400_.jpg",
+      "https://m.media-amazon.com/images/I/61RwjJlbSzL._AC_SL1500_.jpg",
     blurb:
-      "The internet's favourite designer-tote stand-in: same slouchy silhouette, one-tenth the price.",
-    bestFor: "Getting the soft designer-tote look without the designer spend.",
+      "The heather blend version of the 3001 — cotton softness with poly durability for a vintage-look aesthetic.",
+    bestFor:
+      "Heather colorways and vintage-look POD designs.",
     pros: [
-      "Convincing slouchy leather look",
-      "Big capacity, feather-light",
-      "Dozens of colours",
+      "Airlume cotton base keeps it soft",
+      "Heather texture adds visual depth to prints",
+      "Better durability than 100% cotton versions",
+      "Same modern retail fit as the standard 3001",
     ],
-    cons: ["No zipper — open top only", "Unlined; faux leather will wear at corners"],
+    cons: [
+      "Higher price point than the standard 3001",
+      "Limited to heather color palette only",
+      "Poly content can cause issues with some DTG inks",
+    ],
   },
-  oversizeWeekender: {
-    id: "oversizeWeekender",
-    asin: "B09QSVL5LS",
-    name: "Oversize PU Leather Weekender Tote",
-    brand: "Generic",
-    priceApprox: 29,
-    rating: 4.0,
+  gildan5000L: {
+    id: "gildan5000L",
+    asin: "B09K5ZH8WN",
+    searchQuery: "Gildan 5000L heavy cotton ladies tee",
+    name: "Gildan 5000L Heavy Cotton Ladies T-Shirt",
+    brand: "Gildan",
+    priceApprox: 7,
+    rating: 3.9,
     image:
-      "https://images-na.ssl-images-amazon.com/images/I/713Q4cAWaPL._AC_UL600_SR600,400_.jpg",
+      "https://m.media-amazon.com/images/I/51efjI9GqAL._AC_SL1500_.jpg",
     blurb:
-      "A tote big enough to be a personal item on a flight — laptop, charger, and an overnight kit included.",
-    bestFor: "Work-to-weekend trips where one bag has to do both.",
-    pros: ["Genuine overnighter capacity", "Looks far pricier than it is", "Zip top"],
-    cons: ["Heavy when full — it lets you overpack", "PU, not real leather"],
+      "The women's-cut version of the 5000 — same durable 100% cotton in a contoured missy fit.",
+    bestFor:
+      "POD sellers offering women's sizing alongside unisex blanks.",
+    pros: [
+      "Matched quality and colors to the men's 5000",
+      "Contoured women's fit customers appreciate",
+      "Same affordable bulk pricing as the 5000",
+      "Pre-shrunk for consistent sizing",
+    ],
+    cons: [
+      "Fewer color options than the men's 5000",
+      "Fit runs inconsistent in mid-sizes per buyer reviews",
+      "Limited extended sizing",
+    ],
   },
-  topdesignCanvas: {
-    id: "topdesignCanvas",
-    asin: "B0927BVZCK",
-    name: "TOPDesign Monogram Canvas Tote",
-    brand: "TOPDesign",
-    priceApprox: 18,
-    rating: 4.0,
+  nextLevel6210: {
+    id: "nextLevel6210",
+    asin: "B08S5JCLB3",
+    searchQuery: "Next Level 6210 CVC tee",
+    name: "Next Level 6210 Unisex CVC T-Shirt",
+    brand: "Next Level",
+    priceApprox: 8,
+    rating: 4.3,
     image:
-      "https://images-na.ssl-images-amazon.com/images/I/61CWVKGSwpS._AC_UL600_SR600,400_.jpg",
+      "https://m.media-amazon.com/images/I/51cKNZLkJdL._AC_SL1500_.jpg",
     blurb:
-      "A clean canvas tote with an initial embroidered on — the gift-able version of the everyday bag.",
-    bestFor: "Gifts, beach days, and an easy personalised everyday tote.",
-    pros: ["Personalised initial included", "True canvas construction", "Inner zip pocket"],
-    cons: ["Lighter canvas than heritage brands", "Open top"],
-  },
-  bagsmartWorkTote: {
-    id: "bagsmartWorkTote",
-    asin: "B0DHYZ2GFK",
-    name: "BAGSMART Expandable Work Tote",
-    brand: "BAGSMART",
-    priceApprox: 28,
-    rating: 4.5,
-    image:
-      "https://images-na.ssl-images-amazon.com/images/I/61DSXjAXQnL._AC_UL600_SR600,400_.jpg",
-    blurb:
-      "The commuter version of the bestselling puffy tote — laptop sleeve, expandable gusset, zip top.",
-    bestFor: "The laptop-lunch-layers commute.",
-    pros: ["Padded laptop section", "Expands for the heavy days", "Zips closed"],
-    cons: ["Quilted style reads casual for formal offices"],
-  },
-  kalidiCorduroy: {
-    id: "kalidiCorduroy",
-    asin: "B09P4V72F8",
-    name: "KALIDI Corduroy Tote",
-    brand: "KALIDI",
-    priceApprox: 12,
-    rating: 4.0,
-    image:
-      "https://images-na.ssl-images-amazon.com/images/I/61Rsx4fLwSL._AC_UL600_SR600,400_.jpg",
-    blurb: "The campus favourite: big corduroy tote with a zip, in every colour, for lunch money.",
-    bestFor: "Students and anyone who wants texture on a budget.",
-    pros: ["Zipper top (rare at this price)", "Machine-washable", "Under $15"],
-    cons: ["Corduroy attracts lint", "Soft base — no structure"],
-  },
-  marcJacobsTote: {
-    id: "marcJacobsTote",
-    asin: "",
-    searchQuery: "marc jacobs the tote bag",
-    name: 'Marc Jacobs "The Tote Bag"',
-    brand: "Marc Jacobs",
-    priceApprox: 195,
-    rating: 4.0,
-    blurb:
-      'The canvas icon with "THE TOTE BAG" printed on the side — the bag this whole trend orbits around.',
-    bestFor: "Buying the original, not the look.",
-    pros: ["The genuine status piece", "Heavyweight canvas, quality hardware", "Holds value"],
-    cons: ["~$200 for a canvas tote", "The print does the heavy lifting"],
-  },
-  noblCarryOn: {
-    id: "noblCarryOn",
-    asin: "",
-    searchQuery: "nobl carry on luggage",
-    externalUrl: "https://nobltravel.com",
-    name: "NOBL Carry-On",
-    brand: "NOBL",
-    priceApprox: 295,
-    rating: 4.0,
-    blurb:
-      "The direct-to-consumer carry-on whose search interest jumped 8x this year. Premium build, sold mostly through its own site.",
-    bestFor: "Early adopters who want the next Away before everyone has one.",
-    pros: ["Distinctive look — you'll spot it at the carousel", "Premium polycarbonate build", "Rising-brand cachet"],
-    cons: ["DTC pricing, limited retail availability", "Young brand — long-term durability unproven"],
+      "A 60/40 cotton-poly blend that balances softness and durability — strong value for sellers who want premium without premium pricing.",
+    bestFor:
+      "Mid-range POD brands wanting soft CVC blends at reasonable cost.",
+    pros: [
+      "Excellent softness-to-price ratio",
+      "60/40 blend resists shrinking and pilling",
+      "Modern tailored fit",
+      "Tear-away label for clean rebranding",
+    ],
+    cons: [
+      "CVC blend requires DTG pre-treatment adjustments",
+      "More fitted cut than traditional unisex",
+      "Smaller color palette than heavyweight lines",
+    ],
   },
 };
 

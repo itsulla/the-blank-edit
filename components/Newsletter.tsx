@@ -1,15 +1,13 @@
-// Email capture. Wire `action` to your provider (ConvertKit / Beehiiv / etc.).
-// Lead magnet: the carry-on packing + TSA-rules checklist referenced in articles.
 export default function Newsletter() {
   return (
     <section className="my-14 rounded-2xl bg-ink px-6 py-10 text-paper sm:px-10">
       <div className="mx-auto max-w-xl text-center">
         <h2 className="font-serif text-2xl font-semibold sm:text-3xl">
-          Get the free carry-on packing checklist
+          Get the free blank-tee cheat sheet
         </h2>
         <p className="mt-3 text-paper/70">
-          TSA size and liquid rules, a one-bag packing list, and the gear that earns its
-          space. One email, no spam.
+          Weight, shrinkage, and print-method compatibility for every major blank — one
+          page, no spam.
         </p>
         <form
           action="#"

@@ -1,41 +1,37 @@
-// Central site configuration. Update AMAZON_TAG to your Associates tag.
 export const site = {
-  name: "The Carry Edit",
-  tagline: "Honest reviews of the bags and luggage worth your money.",
-  url: "https://thecarryedit.com",
-  // Amazon Associates tracking tag — every product link appends this.
+  name: "The Blank Edit",
+  tagline:
+    "Honest blank apparel comparisons for print-on-demand sellers.",
+  url: "https://the-blank-edit.vercel.app",
   amazonTag: "lekkerandco-20",
-  email: "hello@thecarryedit.com",
+  email: "hello@theblankedit.com",
 };
 
-// Build an Amazon affiliate URL from an ASIN. Centralised so the tag is
-// applied consistently and can be swapped in one place.
 export function amazonLink(asin: string): string {
   return `https://www.amazon.com/dp/${asin}?tag=${site.amazonTag}&linkCode=ogi&th=1&psc=1`;
 }
 
-// Tagged Amazon search link — for products we recommend but don't have a
-// verified ASIN for. Search links carry the affiliate tag and credit the
-// session like any other link.
 export function amazonSearchLink(query: string): string {
   return `https://www.amazon.com/s?k=${encodeURIComponent(query)}&tag=${site.amazonTag}`;
 }
 
-// Primary navigation — the three hubs the keyword data surfaced.
 export const hubs = [
   {
-    slug: "carry-on-luggage",
-    title: "Carry-On Luggage",
-    blurb: "Hardshell, softside, and aluminium — sized to actually fit the bin.",
+    slug: "gildan-blanks",
+    title: "Gildan Blanks",
+    blurb:
+      "The 5000, the 64000, the 18000 — which Gildan is right for your next print run?",
   },
   {
-    slug: "tote-bags",
-    title: "Tote Bags",
-    blurb: "Canvas workhorses to designer icons (and the dupes worth buying).",
+    slug: "premium-blanks",
+    title: "Premium Blanks",
+    blurb:
+      "Comfort Colors, Bella+Canvas, and Next Level — when the blank IS the product.",
   },
   {
-    slug: "travel-backpacks",
-    title: "Travel Backpacks",
-    blurb: "Carry-on backpacks and personal items that earn their straps.",
+    slug: "printing-guides",
+    title: "Printing Guides",
+    blurb:
+      "DTG vs screen print, shrinkage data, weight charts — the reference shelf for POD sellers.",
   },
 ];
